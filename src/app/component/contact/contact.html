@@ -1,0 +1,30 @@
+<section class="d-flex justify-content-center mt-5">
+  <div class="form-container bg-white mt-3">
+    <div class="my-4 text-dark">
+      <h1 class="text-uppercase fw-bold m-0 text-center">contact section</h1>
+      <app-underline></app-underline>
+    </div>
+    <form (ngSubmit)="onSubmit();clearFormFields()"> 
+      <div class="mb-3 position-relative overflow-hidden py-2">
+        <label for="username" [class.m-top]="name" class="form-label">User Name</label>
+        <input [(ngModel)]="name" type="text" id="username" name="name" placeholder="Enter your name" class="form-control form-control-custom" required>
+      </div>
+      <div class="mb-3 position-relative overflow-hidden py-2">
+        <label for="age" [class.m-top]="age" class="form-label">User age</label>
+        <input [(ngModel)]="age" type="number" id="age" name="age" placeholder="Enter your age" class="form-control form-control-custom" required>
+      </div>
+
+      <div class="mb-3 position-relative overflow-hidden py-2">
+        <label for="email" [class.m-top]="email" class="form-label">User email</label>
+        <input [(ngModel)]="email" type="email" id="email" name="email" placeholder="Enter your email" class="form-control form-control-custom" required>
+      </div>
+
+      <div class="mb-4 position-relative overflow-hidden py-2">
+        <label for="password" [class.m-top]="password" class="form-label">User password</label>
+        <input [(ngModel)]="password" type="password" id="password" name="password" placeholder="Enter your password" class="form-control form-control-custom" required>
+      </div>
+
+      <button type="submit" class="btn-style btn-success btn-custom fw-bold">Submit</button>
+    </form>
+  </div>
+</section>

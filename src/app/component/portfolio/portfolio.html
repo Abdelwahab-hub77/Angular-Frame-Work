@@ -1,0 +1,32 @@
+<div class="container py-5 mt-5">
+
+  <div class="my-4 text-dark">
+    <h1 class="text-uppercase fw-bold m-0 text-center">portfolio component</h1>
+    <app-underline></app-underline>
+  </div>
+
+
+  <div class="row g-4"> @for(item of imgArr; track $index) {
+    <div class="col-md-4 mb-3 mb-md-0" (click)="openLightBox(item.imgUrl,item.imgAlt);closeLightBox()">
+      <div class="portfolio-item rounded overflow-hidden position-relative">
+        <img [src]="item.imgUrl" [alt]="item.imgAlt" class="w-100 d-block" loading="lazy">
+
+        <div
+          class="portfolio-overlay position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center">
+          <i class="fa-solid fa-plus text-white fa-3x"></i>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+<div [class.d-none]="isLightBox" class="light-box d-flex justify-content-center align-items-center"
+  (click)="closeLightBox()">
+  <div class="img-container position-relative rounded " (click)="stopPropagation($event)">
+    <img [src]="selectedImageUrl" [alt]="selectedImageAltText" class="img-fluid rounded" />
+
+    <button type="button" class="btn-close  btn-close-white position-absolute top-0 end-0 m-3" aria-label="Close"
+      (click)="closeLightBox()"></button>
+
+  </div>
+</div>

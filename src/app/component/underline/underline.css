@@ -1,0 +1,25 @@
+    .underline-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 1rem;
+    }
+
+    .underline-divider span {
+      display: block;
+      width: 80px;
+      height: 4px;
+      background:linear-gradient(to right, #22c1c3, #fdbb2d);
+      border-radius: 9999px;
+    }
+
+    .underline-divider i {
+      margin: 0 1rem;
+      font-size: 1.25rem;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .underline-divider i:hover {
+      transform: scale(1.2);
+      color: #ffd700; /* Gold on hover */
+    }
